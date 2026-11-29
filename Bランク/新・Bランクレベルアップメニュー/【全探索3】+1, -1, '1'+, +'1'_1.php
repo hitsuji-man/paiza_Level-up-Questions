@@ -1,5 +1,16 @@
 <?php
     
+    // 元の数と、各操作を個別に1回適用した結果を配列で返す
+    function numberCandidates(int $number): array {
+        return [
+            $number,                // 操作なし
+            $number + 1,
+            $number - 1,
+            (int) ('1' . $number),  // 先頭に 1 をつける
+            (int) ($number . '1'),  // 末尾に 1 をつける
+        ];
+    }
+
     function manipulateNumbers(array $pairs): int {
         $min = PHP_INT_MAX;
         // 操作を何もしないで、2つの数の差の絶対値の最小値を求める
