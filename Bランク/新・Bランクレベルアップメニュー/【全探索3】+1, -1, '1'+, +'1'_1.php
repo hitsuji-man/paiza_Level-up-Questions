@@ -13,24 +13,20 @@
 
     function manipulateNumbers(array $pairs): int {
         $min = PHP_INT_MAX;
-        // 操作を何もしないで、2つの数の差の絶対値の最小値を求める
-        $min = absoluteDifference($pairs);
+        
+        // 各ペアの左右それぞれについて、操作なしを含む候補を作る
+        foreach ($pairs as [$left, $right]) {
+            $leftCandidates = numberCandidates($left);
+            $rightCandidates = numberCandidates($right);
 
-        // 操作をして、2つの数の差の絶対値を求める
-
-        return $min;
-    }
-
-    // 2つの数の差の絶対値を求める
-    function absoluteDifference(array $pairs): int {
-        $min = PHP_INT_MAX;
-        $pairCount = count($pairs);
-        for ($i = 0; $i < $pairCount; $i++) { 
-            $abs = abs($pairs[$i][1] - $pairs[$i][0]);
-            if ($abs < $min) {
-                $min = $abs;
+            // 二重ループで、左右の候補を全て組み合わせ、差の絶対値の最小値を更新する
+            foreach ($leftCandidates as $a) {
+                foreach ($rightCandidates as $b) {
+                    $min = min($min, abs($a - $b));
+                }
             }
         }
+
         return $min;
     }
 
@@ -51,6 +47,4 @@
         }
     }
     // print_r($pairs);
-    $min = PHP_INT_MAX;
-    $min= manipulateNumbers($pairs);
-    echo $min . "\n";
+    echo manipulateNumbers($pairs) . "\n";
