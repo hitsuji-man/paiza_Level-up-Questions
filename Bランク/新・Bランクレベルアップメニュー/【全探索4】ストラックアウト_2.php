@@ -1,7 +1,9 @@
 <?php
 
+// $order を先頭にもつ全ての順番を試し。9枚倒して得られるボーナスの最高得点を $maxBonus に記録する。
 function search(array $order, int &$maxBonus, array $bingoPairs, array $bonuses): void
 {
+    // 9枚揃ったなら、その順番のボーナスを計算し、$maxBonus を更新して returnする
     if (count($order) === 9) {
         $opened = array_fill(1, 9, false);
         $totalBonus = 0;
@@ -20,12 +22,16 @@ function search(array $order, int &$maxBonus, array $bingoPairs, array $bonuses)
         return;
     }
 
+    // まだ9枚揃っていない
     for ($panel = 1; $panel <= 9; $panel++) {
         if (in_array($panel, $order, true)) {
             continue;
         }
+        // 未使用のパネルを1枚追加
         $order[] = $panel;
+        // search を呼んで、その先を全て調べる
         search($order, $maxBonus, $bingoPairs, $bonuses);
+        // 次の候補を同じ位置で試すために、今回の追加を取り消す
         array_pop($order);
     }
 }
@@ -58,4 +64,4 @@ foreach ($bingoLines as [$first, $second, $third]) {
 
 $maxBonus = 0;
 search([], $maxBonus, $bingoPairs, $bonuses);
-echo ($baseScore + $maxBonus) . PHP_EOL;
+echo ($baseScore + $maxBonus) . "\n";
