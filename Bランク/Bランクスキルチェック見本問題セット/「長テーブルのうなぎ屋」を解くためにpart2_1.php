@@ -3,5 +3,11 @@
     $s = [];
     $s = explode(" ", trim(fgets(STDIN)));
     $count = 0;
-    $count = array_count_values($s)[1] ?? 0;
+
+    foreach ($s as $value) {
+        if ($value == 0) {
+            $count++;
+        }
+    }
+
     echo $count . "\n";
